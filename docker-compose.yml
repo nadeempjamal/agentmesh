@@ -1,0 +1,12 @@
+services:
+  agentmesh:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Uncomment and set to enable live Claude reasoning; leave unset to
+      # run fully offline in deterministic heuristic mode.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    # If you keep secrets in a local .env file (see .env.example), uncomment:
+    # env_file:
+    #   - .env
